@@ -1,0 +1,47 @@
+---
+import Layout from './Layout.astro';
+import { formatDate, isoDate, type PostFrontmatter } from '../lib/posts';
+
+interface Props {
+	frontmatter: PostFrontmatter;
+}
+
+const { frontmatter } = Astro.props;
+---
+
+<Layout title={frontmatter.title} description={frontmatter.description}>
+	<article>
+		<a href="/blog">&larr; Back to all posts</a>
+		<h1>{frontmatter.title}</h1>
+		<p class="meta">
+			<time datetime={isoDate(frontmatter.pubDate)}>{formatDate(frontmatter.pubDate, 'long')}</time>
+			{frontmatter.author && <span> · by {frontmatter.author}</span>}
+		</p>
+		{
+			frontmatter.tags && (
+				<ul class="tags">
+					{frontmatter.tags.map((tag) => <li>#{tag}</li>)}
+				</ul>
+			)
+		}
+		<slot />
+	</article>
+</Layout>
+
+<style>
+	h1 {
+		margin-bottom: 0.25rem;
+	}
+	.meta {
+		color: var(--muted);
+		margin-top: 0;
+	}
+	.tags {
+		display: flex;
+		gap: 0.5rem;
+		list-style: none;
+		padding: 0;
+		font-size: 0.875rem;
+		color: var(--accent);
+	}
+</style>

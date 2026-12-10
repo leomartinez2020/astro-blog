@@ -1,0 +1,51 @@
+---
+import { formatDate, isoDate, type Post } from '../lib/posts';
+
+interface Props {
+	posts: Post[];
+}
+
+const { posts } = Astro.props;
+---
+
+{
+	posts.length === 0 ? (
+		<p>No posts yet. Check back soon!</p>
+	) : (
+		<ul class="posts">
+			{posts.map((post) => (
+				<li>
+					<a href={post.url}>{post.frontmatter.title}</a>
+					<time datetime={isoDate(post.frontmatter.pubDate)}>
+						{formatDate(post.frontmatter.pubDate)}
+					</time>
+					{post.frontmatter.description && <p>{post.frontmatter.description}</p>}
+				</li>
+			))}
+		</ul>
+	)
+}
+
+<style>
+	.posts {
+		list-style: none;
+		padding: 0;
+	}
+	.posts li {
+		padding: 1rem 0;
+		border-bottom: 1px solid var(--border);
+	}
+	.posts a {
+		font-size: 1.15rem;
+		font-weight: 600;
+		text-decoration: none;
+	}
+	.posts time {
+		display: block;
+		color: var(--muted);
+		font-size: 0.875rem;
+	}
+	.posts p {
+		margin: 0.25rem 0 0;
+	}
+</style>

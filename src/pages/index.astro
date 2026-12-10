@@ -1,11 +1,85 @@
 ---
-import Welcome from '../components/Welcome.astro';
 import Layout from '../layouts/Layout.astro';
+import PostList from '../components/PostList.astro';
+import { getPosts } from '../lib/posts';
 
-// Welcome to Astro! Wondering what to do next? Check out the Astro documentation at https://docs.astro.build
-// Don't want to use any of this? Delete everything in this file, the `assets`, `components`, and `layouts` directories, and start fresh.
+const LATEST_COUNT = 3;
+const latestPosts = getPosts(LATEST_COUNT);
 ---
 
-<Layout>
-	<Welcome />
+<Layout
+	title="Home"
+	description="Exploring artificial intelligence, AI agents, software engineering, software testing, Python, bioinformatics, and chemistry."
+>
+	<h1>Exploring Code, Intelligence, and Science</h1>
+
+	<p>
+		Welcome! I'm Leonardo Martinez. This is my personal blog about
+		technology, science, and continuous learning. Here, I share ideas,
+		technical experiments, practical projects, and reflections on
+		the rapidly evolving world of computing.
+	</p>
+
+	<p>
+		I'm particularly interested in how artificial intelligence is
+		transforming software engineering, how we can build and test
+		reliable AI agents, and how computational tools can help us
+		explore scientific problems.
+	</p>
+
+	<section>
+		<h2>What You'll Find Here</h2>
+
+		<p>
+			Articles about artificial intelligence, AI agents, agentic
+			architectures, software testing, LLM evaluation, Python
+			programming, and my preparation for Claude certifications.
+		</p>
+
+		<p>
+			I also explore the intersection of computing and science,
+			including bioinformatics, chemistry, mathematical models,
+			and computational simulations.
+		</p>
+
+		<p>
+			Some posts are practical tutorials, others are technical
+			experiments, study notes, or reflections on the future of
+			software engineering.
+		</p>
+
+		<p>
+			Learn more <a href="/about/">about me</a> and the ideas
+			behind this blog.
+		</p>
+	</section>
+
+	<section>
+		<h2>Latest Posts</h2>
+
+		<p>
+			Recent articles, technical explorations, and notes from
+			my ongoing learning journey.
+		</p>
+
+		<PostList posts={latestPosts} />
+
+		<p>
+			<a href="/blog/">Explore all articles &rarr;</a>
+		</p>
+	</section>
+
+	<section>
+		<h2>Stay Curious</h2>
+
+		<p>
+			Technology and science are constantly evolving. This blog
+			is my way of exploring that evolution, connecting ideas
+			across disciplines, and learning through experimentation.
+		</p>
+
+		<p>
+			<strong>Explore. Build. Test. Learn. Repeat.</strong>
+		</p>
+	</section>
 </Layout>
